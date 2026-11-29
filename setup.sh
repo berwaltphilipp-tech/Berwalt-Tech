@@ -154,9 +154,15 @@ fi
 
 # --------------------------------------------------------------------------
 say "5/6  Einstellungen speichern (.env)"
-[ -f .env ] || cp .env.example .env
+NEW_ENV=""
+[ -f .env ] || { cp .env.example .env; NEW_ENV=1; }
 HOSTS="$SRC:3000"
 [ -n "$(hostname)" ] && HOSTS="$HOSTS,$(hostname):3000,$(hostname).local:3000"
+# Selbst eingetragene Adressen behalten, z. B. eine Domain für den Zugriff über
+# einen Reverse-Proxy wie Nginx Proxy Manager (zuhause.example.de)
+[ -n "$NEW_ENV" ] || HOSTS="$HOSTS,$(get_env HOMEPAGE_ALLOWED_HOSTS || true)"
+[ -z "${EXTRA_HOSTS:-}" ] || HOSTS="$HOSTS,$EXTRA_HOSTS"
+HOSTS=$(tr ',' '\n' <<<"$HOSTS" | awk 'NF && !seen[$0]++' | paste -sd, -)
 set_env HOMEPAGE_ALLOWED_HOSTS "$HOSTS"
 set_env HOMEPAGE_VAR_SERVER_IP "$SRC"
 set_env HOMEPAGE_VAR_NET_IFACE "$IFACE"

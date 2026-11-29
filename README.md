@@ -135,6 +135,16 @@ Viele Dienste (Pi-hole, AdGuard, Jellyfin, Home Assistant …) können zusätzli
 
 > Änderungen an `config/settings.yaml` (Aussehen, Reihenfolge, Spalten) und an der `.env` werden erst nach einem Neustart übernommen: `docker compose up -d --force-recreate homepage`
 
+## Zugriff über eine eigene Domain (Nginx Proxy Manager)
+
+1. In Nginx Proxy Manager einen Proxy Host anlegen: Schema **http**, Ziel = IP des Containers `dashboard`, Port **3000**, im Reiter SSL ein Let's-Encrypt-Zertifikat anfordern und „SSL erzwingen“ einschalten.
+2. **Zugriffsliste mit Passwort** wählen statt „Öffentlich“. Das Dashboard hat keine eigene Anmeldung, ohne Zugriffsliste sieht jeder im Internet deine Server, VMs und internen Adressen. Noch sicherer: nur über VPN/Tailscale erreichbar machen.
+3. Die Domain im Dashboard erlauben (in der Proxmox-Shell, Domain anpassen):
+   ```bash
+   pct exec $(pct list | awk '$NF=="dashboard"{print $1}') -- bash -c 'cd /opt/berwalt-tech && sed -i "s/^HOMEPAGE_ALLOWED_HOSTS=.*/&,zuhause.example.de/" .env && docker compose up -d --force-recreate homepage'
+   ```
+   Die Domain bleibt auch bei späteren Läufen des Installations-Skripts erhalten.
+
 ## Wenn etwas nicht klappt
 
 | Problem | Lösung |
