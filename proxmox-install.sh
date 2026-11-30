@@ -85,6 +85,27 @@ check_update=false
 hide=/boot.*,.*/snap.*
 # ZFS-Dateisysteme (Proxmox-Standard) mit anzeigen
 allow=zfs
+
+# Glances ist im Heimnetz ohne Passwort erreichbar. Deshalb alles abschalten,
+# was das Dashboard nicht braucht und was Geheimnisse verraten kann:
+# Prozessliste (komplette Befehlszeilen, auch aus VMs/Containern),
+# Programme, Verbindungen, Ports und Container.
+[processlist]
+disable=True
+[programlist]
+disable=True
+[processcount]
+disable=True
+[connections]
+disable=True
+[ports]
+disable=True
+[containers]
+disable=True
+[amps]
+disable=True
+[irq]
+disable=True
 EOF
 cat > /etc/systemd/system/glances.service <<'EOF'
 [Unit]

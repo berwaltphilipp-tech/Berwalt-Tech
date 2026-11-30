@@ -163,7 +163,7 @@ Protokolle: im Container `cd /opt/berwalt-tech && docker compose logs -f homepag
 
 - Das Dashboard ist für das **Heimnetz** gedacht. Port `3000` nicht im Router nach außen freigeben. Für Zugriff von unterwegs besser ein VPN nutzen (FRITZ!Box-VPN, WireGuard oder Tailscale).
 - Der Proxmox-Zugang `homepage@pve` kann **nur lesen** (Rolle `PVEAuditor`), aber nichts starten, stoppen oder ändern.
-- Glances (Port `61208`) ist im Heimnetz ohne Passwort erreichbar und zeigt nur Messwerte an.
+- Glances (Port `61208`) ist im Heimnetz ohne Passwort erreichbar. Deshalb sind Prozessliste, Programme, Verbindungen, Ports und Container abgeschaltet (sie können Befehlszeilen mit Passwörtern verraten); es liefert nur Messwerte. Am besten zusätzlich per Proxmox-Firewall nur dem Dashboard-Container erlauben.
 - API-Schlüssel und Token stehen nur in der `.env` im Container, lesbar nur für root.
 - Falls Docker im LXC ohne Anpassung nicht startet, setzt das Skript für diesen einen Container das AppArmor-Profil auf `unconfined` (übliche Lösung für Docker in LXC). Der Container bleibt unprivilegiert.
 
